@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Production - Textile ERP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h2>🧵 Textile ERP</h2>
+                <p>Management System</p>
+            </div>
+            
+            <nav class="menu">
+                <ul>
+                    <li><a href="dashboard.html">📊 Dashboard</a></li>
+                    <li><a href="purchase.html">🛒 Purchase</a></li>
+                    <li><a href="inventory.html">📦 Inventory</a></li>
+                    <li class="active"><a href="production.html">🏭 Production</a></li>
+                    <li><a href="sales.html">💰 Sales</a></li>
+                    <li><a href="reports.html">📈 Reports</a></li>
+                    <li><a href="#" id="logoutBtn">🚪 Logout</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-info">
+                <p>👤 <strong>Admin</strong></p>
+                <p id="currentDate"></p>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <header>
+                <h1>🏭 Production Management</h1>
+                <div class="header-actions">
+                    <button class="btn-primary" onclick="showProductionForm()">➕ Add Production Entry</button>
+                </div>
+            </header>
+            
+            <!-- Production Form -->
+            <div class="form-container" id="productionForm" style="display: none;">
+                <h2>Add Production Record</h2>
+                <form id="addProductionForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="processType">Process Type *</label>
+                            <select id="processType" required>
+                                <option value="">Select Process</option>
+                                <option value="Weaving">Weaving</option>
+                                <option value="Dyeing">Dyeing</option>
+                                <option value="Finishing">Finishing</option>
+                                <option value="Cutting">Cutting</option>
+                                <option value="Sewing">Sewing</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="machineName">Machine Name</label>
+                            <input type="text" id="machineName">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="inputMaterial">Input Material *</label>
+                            <select id="inputMaterial" required>
+                                <option value="">Select Material</option>
+                                <option value="Cotton Yarn">Cotton Yarn</option>
+                                <option value="Polyester Yarn">Polyester Yarn</option>
+                                <option value="Raw Fabric">Raw Fabric</option>
+                                <option value="Grey Cloth">Grey Cloth</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="outputProduct">Output Product *</label>
+                            <select id="outputProduct" required>
+                                <option value="">Select Product</option>
+                                <option value="Cotton Fabric">Cotton Fabric</option>
+                                <option value="Polyester Fabric">Polyester Fabric</option>
+                                <option value="Dyed Fabric">Dyed Fabric</option>
+                                <option value="Finished Fabric">Finished Fabric</option>
+                                <option value="Garments">Garments</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="inputQuantity">Input Quantity *</label>
+                            <input type="number" id="inputQuantity" required min="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="outputQuantity">Output Quantity *</label>
+                            <input type="number" id="outputQuantity" required min="1">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="waste">Waste Quantity</label>
+                            <input type="number" id="waste" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="productionDate">Date *</label>
+                            <input type="date" id="productionDate" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="operator">Operator Name</label>
+                            <input type="text" id="operator">
+                        </div>
+                        <div class="form-group">
+                            <label for="efficiency">Efficiency (%)</label>
+                            <input type="number" id="efficiency" min="0" max="100" step="0.1">
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">💾 Save Production</button>
+                        <button type="button" class="btn-secondary" onclick="hideProductionForm()">❌ Cancel</button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Daily Production -->
+            <div class="data-section">
+                <h2>Today's Production</h2>
+                <div class="table-container">
+                    <table id="productionTable">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Process</th>
+                                <th>Input</th>
+                                <th>Output</th>
+                                <th>Waste</th>
+                                <th>Efficiency</th>
+                                <th>Operator</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productionTableBody">
+                            <!-- Production data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Production Summary -->
+            <div class="summary-cards">
+                <div class="summary-card">
+                    <h3>Total Production Today</h3>
+                    <p id="totalProductionToday">0 Units</p>
+                </div>
+                <div class="summary-card">
+                    <h3>Total Waste</h3>
+                    <p id="totalWasteToday">0 Units</p>
+                </div>
+                <div class="summary-card">
+                    <h3>Average Efficiency</h3>
+                    <p id="avgEfficiency">0%</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

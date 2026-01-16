@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase - Textile ERP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar (same as dashboard) -->
+        <div class="sidebar">
+            <div class="logo">
+                <h2>🧵 Textile ERP</h2>
+                <p>Management System</p>
+            </div>
+            
+            <nav class="menu">
+                <ul>
+                    <li><a href="dashboard.html">📊 Dashboard</a></li>
+                    <li class="active"><a href="purchase.html">🛒 Purchase</a></li>
+                    <li><a href="inventory.html">📦 Inventory</a></li>
+                    <li><a href="production.html">🏭 Production</a></li>
+                    <li><a href="sales.html">💰 Sales</a></li>
+                    <li><a href="reports.html">📈 Reports</a></li>
+                    <li><a href="#" id="logoutBtn">🚪 Logout</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-info">
+                <p>👤 <strong>Admin</strong></p>
+                <p id="currentDate"></p>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <header>
+                <h1>🛒 Purchase Management</h1>
+                <div class="header-actions">
+                    <button class="btn-primary" onclick="showPurchaseForm()">➕ Add New Purchase</button>
+                </div>
+            </header>
+            
+            <!-- Purchase Form -->
+            <div class="form-container" id="purchaseForm" style="display: none;">
+                <h2>Add Purchase Record</h2>
+                <form id="addPurchaseForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="supplierName">Supplier Name *</label>
+                            <input type="text" id="supplierName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="materialType">Material Type *</label>
+                            <select id="materialType" required>
+                                <option value="">Select Type</option>
+                                <option value="Cotton Yarn">Cotton Yarn</option>
+                                <option value="Polyester Yarn">Polyester Yarn</option>
+                                <option value="Raw Fabric">Raw Fabric</option>
+                                <option value="Dyes">Dyes</option>
+                                <option value="Chemicals">Chemicals</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="quantity">Quantity *</label>
+                            <input type="number" id="quantity" required min="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="unit">Unit</label>
+                            <select id="unit">
+                                <option value="Kg">Kilogram (Kg)</option>
+                                <option value="Meter">Meter</option>
+                                <option value="Roll">Roll</option>
+                                <option value="Liter">Liter</option>
+                                <option value="Piece">Piece</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="rate">Rate (₹) *</label>
+                            <input type="number" id="rate" required min="0" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="purchaseDate">Date *</label>
+                            <input type="date" id="purchaseDate" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="totalAmount">Total Amount</label>
+                            <input type="text" id="totalAmount" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="invoiceNo">Invoice No</label>
+                            <input type="text" id="invoiceNo">
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">💾 Save Purchase</button>
+                        <button type="button" class="btn-secondary" onclick="hidePurchaseForm()">❌ Cancel</button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Purchase Records -->
+            <div class="data-section">
+                <h2>Purchase Records</h2>
+                <div class="table-container">
+                    <table id="purchaseTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Supplier</th>
+                                <th>Material</th>
+                                <th>Quantity</th>
+                                <th>Rate</th>
+                                <th>Total</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="purchaseTableBody">
+                            <!-- Purchase data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

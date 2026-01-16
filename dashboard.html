@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Textile ERP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h2>🧵 Textile ERP</h2>
+                <p>Management System</p>
+            </div>
+            
+            <nav class="menu">
+                <ul>
+                    <li class="active"><a href="dashboard.html">📊 Dashboard</a></li>
+                    <li><a href="purchase.html">🛒 Purchase</a></li>
+                    <li><a href="inventory.html">📦 Inventory</a></li>
+                    <li><a href="production.html">🏭 Production</a></li>
+                    <li><a href="sales.html">💰 Sales</a></li>
+                    <li><a href="reports.html">📈 Reports</a></li>
+                    <li><a href="#" id="logoutBtn">🚪 Logout</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-info">
+                <p>👤 <strong>Admin</strong></p>
+                <p id="currentDate"></p>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <header>
+                <h1>📊 Dashboard</h1>
+                <div class="header-actions">
+                    <span id="greeting">Welcome, Admin!</span>
+                </div>
+            </header>
+            
+            <div class="dashboard-cards">
+                <div class="card">
+                    <div class="card-icon" style="background: #e3f2fd;">📦</div>
+                    <div class="card-content">
+                        <h3>Total Stock</h3>
+                        <p id="totalStock">0 Units</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon" style="background: #f3e5f5;">💰</div>
+                    <div class="card-content">
+                        <h3>Total Orders</h3>
+                        <p id="totalOrders">0</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon" style="background: #e8f5e9;">🏭</div>
+                    <div class="card-content">
+                        <h3>Today Production</h3>
+                        <p id="todayProduction">0 Units</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon" style="background: #fff3e0;">📈</div>
+                    <div class="card-content">
+                        <h3>Monthly Sales</h3>
+                        <p id="monthlySales">₹0</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="recent-activity">
+                <h2>Recent Activity</h2>
+                <div class="activity-list" id="activityList">
+                    <!-- Activity items will be loaded here -->
+                </div>
+            </div>
+            
+            <div class="quick-links">
+                <h2>Quick Actions</h2>
+                <div class="links-grid">
+                    <a href="purchase.html" class="quick-link">➕ New Purchase</a>
+                    <a href="production.html" class="quick-link">🏭 Add Production</a>
+                    <a href="sales.html" class="quick-link">💰 New Sale</a>
+                    <a href="inventory.html" class="quick-link">📦 Check Inventory</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

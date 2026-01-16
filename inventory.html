@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory - Textile ERP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h2>🧵 Textile ERP</h2>
+                <p>Management System</p>
+            </div>
+            
+            <nav class="menu">
+                <ul>
+                    <li><a href="dashboard.html">📊 Dashboard</a></li>
+                    <li><a href="purchase.html">🛒 Purchase</a></li>
+                    <li class="active"><a href="inventory.html">📦 Inventory</a></li>
+                    <li><a href="production.html">🏭 Production</a></li>
+                    <li><a href="sales.html">💰 Sales</a></li>
+                    <li><a href="reports.html">📈 Reports</a></li>
+                    <li><a href="#" id="logoutBtn">🚪 Logout</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-info">
+                <p>👤 <strong>Admin</strong></p>
+                <p id="currentDate"></p>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <header>
+                <h1>📦 Inventory Management</h1>
+                <div class="header-actions">
+                    <button class="btn-primary" onclick="updateStockStatus()">🔄 Update Stock</button>
+                </div>
+            </header>
+            
+            <!-- Inventory Summary -->
+            <div class="inventory-summary">
+                <div class="summary-card">
+                    <h3>📤 Raw Materials</h3>
+                    <p id="rawMaterialCount">0 Items</p>
+                </div>
+                <div class="summary-card">
+                    <h3>📥 Finished Goods</h3>
+                    <p id="finishedGoodsCount">0 Items</p>
+                </div>
+                <div class="summary-card">
+                    <h3>⚠ Low Stock</h3>
+                    <p id="lowStockCount">0 Items</p>
+                </div>
+                <div class="summary-card">
+                    <h3>📊 Total Value</h3>
+                    <p id="totalInventoryValue">₹0</p>
+                </div>
+            </div>
+            
+            <!-- Raw Materials Inventory -->
+            <div class="data-section">
+                <h2>📤 Raw Material Stock</h2>
+                <div class="table-container">
+                    <table id="rawMaterialTable">
+                        <thead>
+                            <tr>
+                                <th>Material Name</th>
+                                <th>Type</th>
+                                <th>Quantity</th>
+                                <th>Unit</th>
+                                <th>Avg. Rate</th>
+                                <th>Total Value</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rawMaterialBody">
+                            <!-- Raw material data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Finished Goods Inventory -->
+            <div class="data-section">
+                <h2>📥 Finished Goods Stock</h2>
+                <div class="table-container">
+                    <table id="finishedGoodsTable">
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Quantity</th>
+                                <th>Unit</th>
+                                <th>Avg. Cost</th>
+                                <th>Total Value</th>
+                                <th>Last Updated</th>
+                            </tr>
+                        </thead>
+                        <tbody id="finishedGoodsBody">
+                            <!-- Finished goods data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
